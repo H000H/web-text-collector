@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "WhiteCat · 网页文本采集器",
+  "version": "1.1.0",
+  "description": "按 HTML 标签和 Class 模糊筛选当前网页内容，完整展示匹配文本，支持一键复制与导出 TXT 文件；底部内置 WeiXinsAd 图片轮播与作者链接。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "WhiteCat · 采集当前页面文本",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "clipboardWrite"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shiwen-text-collector@workbuddy.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhiteCat · 网页文本采集器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none">
+            <path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8" stroke="#FF9257" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8" stroke="#FF9257" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M4 16v2.4A1.6 1.6 0 0 0 5.6 20H8" stroke="#FF9257" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M16 20h2.4a1.6 1.6 0 0 0 1.6-1.6V16" stroke="#FF9257" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M8 9.2h8M8 12h6M8 14.8h4" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1 class="brand-title">内容摘取<span class="brand-dot">.</span></h1>
+          <p class="brand-sub">网页文本采集器</p>
+        </div>
+      </div>
+      <span class="local-badge" title="所有采集、复制与导出操作都在本机完成，网页内容不会上传到任何服务器。">
+        <span class="local-dot" aria-hidden="true"></span>
+        仅本地处理
+      </span>
+    </header>
+
+    <form class="query-card" id="collect-form" novalidate autocomplete="off">
+      <div class="query-row">
+        <div class="field field--tag">
+          <label class="field-label" for="tag-select">HTML 标签</label>
+          <div class="select-wrap">
+            <select id="tag-select" name="tag" aria-describedby="query-hint">
+              <optgroup label="常用">
+                <option value="p" selected>&lt;P&gt; 段落</option>
+                <option value="div">&lt;DIV&gt; 区块</option>
+                <option value="span">&lt;SPAN&gt; 行内文本</option>
+                <option value="a">&lt;A&gt; 链接</option>
+              </optgroup>
+              <optgroup label="页面结构">
+                <option value="article">&lt;ARTICLE&gt; 文章</option>
+                <option value="section">&lt;SECTION&gt; 章节</option>
+                <option value="main">&lt;MAIN&gt; 主体</option>
+                <option value="header">&lt;HEADER&gt; 页眉</option>
+                <option value="footer">&lt;FOOTER&gt; 页脚</option>
+                <option value="nav">&lt;NAV&gt; 导航</option>
+                <option value="aside">&lt;ASIDE&gt; 侧栏</option>
+              </optgroup>
+              <optgroup label="标题与列表">
+                <option value="h1">&lt;H1&gt; 一级标题</option>
+                <option value="h2">&lt;H2&gt; 二级标题</option>
+                <option value="h3">&lt;H3&gt; 三级标题</option>
+                <option value="h4">&lt;H4&gt; 四级标题</option>
+                <option value="h5">&lt;H5&gt; 五级标题</option>
+                <option value="h6">&lt;H6&gt; 六级标题</option>
+                <option value="ul">&lt;UL&gt; 无序列表</option>
+                <option value="ol">&lt;OL&gt; 有序列表</option>
+                <option value="li">&lt;LI&gt; 列表项</option>
+                <option value="dl">&lt;DL&gt; 描述列表</option>
+                <option value="dt">&lt;DT&gt; 描述术语</option>
+                <option value="dd">&lt;DD&gt; 描述说明</option>
+              </optgroup>
+              <optgroup label="表格与引用">
+                <option value="table">&lt;TABLE&gt; 表格</option>
+                <option value="caption">&lt;CAPTION&gt; 标题</option>
+                <option value="th">&lt;TH&gt; 表头单元格</option>
+                <option value="td">&lt;TD&gt; 数据单元格</option>
+                <option value="blockquote">&lt;BLOCKQUOTE&gt;</option>
+                <option value="pre">&lt;PRE&gt; 预格式化</option>
+                <option value="code">&lt;CODE&gt; 代码</option>
+              </optgroup>
+              <optgroup label="其他">
+                <option value="figure">&lt;FIGURE&gt; 插图</option>
+                <option value="figcaption">&lt;FIGCAPTION&gt;</option>
+                <option value="strong">&lt;STRONG&gt; 强调</option>
+                <option value="em">&lt;EM&gt; 着重</option>
+                <option value="mark">&lt;MARK&gt; 高亮</option>
+                <option value="q">&lt;Q&gt; 短引用</option>
+                <option value="cite">&lt;CITE&gt; 出处</option>
+                <option value="time">&lt;TIME&gt; 时间</option>
+                <option value="address">&lt;ADDRESS&gt; 地址</option>
+                <option value="summary">&lt;SUMMARY&gt;</option>
+                <option value="details">&lt;DETAILS&gt; 详情</option>
+                <option value="label">&lt;LABEL&gt; 标签</option>
+                <option value="button">&lt;BUTTON&gt; 按钮</option>
+                <option value="textarea">&lt;TEXTAREA&gt;</option>
+                <option value="option">&lt;OPTION&gt; 选项</option>
+              </optgroup>
+              <optgroup label="自定义">
+                <option value="__custom__">自定义标签</option>
+              </optgroup>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M4 6.2 8 10.2l4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="field field--class">
+          <label class="field-label" for="class-input">
+            Class
+            <span class="label-hint">模糊匹配</span>
+          </label>
+          <input
+            id="class-input"
+            name="class"
+            type="text"
+            maxlength="200"
+            placeholder="如 news，可留空"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="query-hint"
+          >
+        </div>
+      </div>
+
+      <div class="custom-row" id="custom-tag-row" hidden>
+        <input
+          id="custom-tag-input"
+          type="text"
+          maxlength="40"
+          placeholder="输入自定义标签名，如 article、blockquote"
+          aria-label="自定义 HTML 标签名"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        >
+        <button type="button" class="link-btn" id="custom-back-btn">返回列表</button>
+      </div>
+
+      <button type="submit" class="btn btn--collect" id="collect-btn">
+        <span class="spinner" aria-hidden="true"></span>
+        <svg class="icon icon--scan" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.1" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m13 13 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M6.8 8h4.4M6.8 10.3h2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span id="collect-label">筛选并采集</span>
+      </button>
+
+      <p class="query-hint" id="query-hint">
+        Class 模糊匹配，<code>news</code> 可命中 <code>news-list</code>；留空则不限。
+      </p>
+    </form>
+
+    <section class="result-section" aria-labelledby="result-title">
+      <div class="result-head">
+        <div class="result-heading">
+          <h2 class="result-title" id="result-title">采集结果</h2>
+          <span class="meta-chip" id="result-meta" hidden></span>
+        </div>
+        <span class="char-count" id="char-count">0 字符</span>
+      </div>
+      <div class="result-box">
+        <textarea
+          id="result-text"
+          aria-label="采集结果文本"
+          spellcheck="false"
+          placeholder="采集到的文本会完整显示在这里，可直接编辑。&#10;① 选标签　② 填 Class（可留空）　③ 点「筛选并采集」"
+        ></textarea>
+      </div>
+    </section>
+
+    <footer class="actions" aria-label="结果操作">
+      <button type="button" class="btn btn--copy" id="copy-btn" disabled>
+        <svg class="icon icon--copy" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+          <rect x="7" y="6.5" width="9.2" height="10.5" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M4.6 13.2V5.6a2 2 0 0 1 2-2h5.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon icon--check" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+          <path d="m4.2 10.4 3.9 3.9 7.7-8.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="copy-label">复制文本</span>
+      </button>
+
+      <button type="button" class="btn btn--export" id="export-btn" disabled>
+        <svg class="icon icon--export" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+          <path d="M10 3.2v9.1m0 0L6.8 9.1m3.2 3.2 3.2-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 14.2v1.3A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon icon--check" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+          <path d="m4.2 10.4 3.9 3.9 7.7-8.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="export-label">导出 TXT</span>
+      </button>
+    </footer>
+
+    <p class="export-note">
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+        <path d="M1.9 4.3A1.3 1.3 0 0 1 3.2 3h2.7l1.3 1.5h5.6a1.3 1.3 0 0 1 1.3 1.3v5.7a1.3 1.3 0 0 1-1.3 1.3H3.2a1.3 1.3 0 0 1-1.3-1.3V4.3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
+      UTF-8 编码的 .txt · 保存时请选择「文档」文件夹
+    </p>
+
+    <!-- 底部：WeiXinsAd 图片轮播 + GitHub 主页链接（图片动态从 GitHub 仓库加载） -->
+    <footer class="promo" aria-label="WeiXinsAd 轮播与作者链接">
+      <div
+        class="carousel"
+        id="promo-carousel"
+        role="region"
+        aria-roledescription="轮播图"
+        aria-label="WeiXinsAd 图片轮播"
+        tabindex="0"
+      >
+        <div class="carousel-viewport" id="carousel-viewport">
+          <!-- 空的 track，由 JS 根据 GitHub API 返回的图片列表动态填充 -->
+          <div class="carousel-track" id="carousel-track"></div>
+        </div>
+        <span class="carousel-tag" aria-hidden="true">WeiXinsAd</span>
+        <button type="button" class="carousel-arrow carousel-arrow--prev" id="carousel-prev" aria-label="上一张图片" aria-controls="carousel-track">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M9.8 3.6 5.4 8l4.4 4.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow carousel-arrow--next" id="carousel-next" aria-label="下一张图片" aria-controls="carousel-track">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M6.2 3.6 10.6 8l-4.4 4.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="carousel-dots" id="carousel-dots" role="group" aria-label="选择轮播图片"></div>
+        <span class="sr-only" id="carousel-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <a
+        class="promo-link"
+        id="promo-link"
+        href="https://github.com/H000H"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="在新标签页打开 https://github.com/H000H"
+      >
+        <svg class="promo-link__mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="currentColor" d="M8 .4a7.6 7.6 0 0 0-2.4 14.82c.38.07.52-.16.52-.37v-1.3c-2.12.46-2.57-.9-2.57-.9-.35-.88-.85-1.12-.85-1.12-.69-.47.05-.46.05-.46.77.05 1.17.79 1.17.79.68 1.17 1.79.83 2.23.63.07-.49.27-.83.48-1.02-1.7-.19-3.48-.85-3.48-3.77 0-.83.3-1.51.79-2.05-.08-.19-.34-.97.07-2.02 0 0 .64-.2 2.1.79a7.3 7.3 0 0 1 3.83 0c1.46-.99 2.1-.79 2.1-.79.41 1.05.15 1.83.08 2.02.49.54.78 1.22.78 2.05 0 2.93-1.78 3.58-3.48 3.77.27.24.52.7.52 1.42v2.1c0 .21.14.45.53.37A7.6 7.6 0 0 0 8 .4Z"/>
+        </svg>
+        <span class="promo-link__text">GitHub · <strong class="promo-link__user">@H000H</strong></span>
+        <svg class="promo-link__arrow" viewBox="0 0 16 16" width="11" height="11" fill="none" aria-hidden="true">
+          <path d="M5.4 3.2h7.4v7.4M12.4 3.6 3.8 12.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" data-tone="info">
+      <span id="toast-text"></span>
+    </div>
+  </main>
+
+  <script src="collector.js"></script>
+  <script src="carousel.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
