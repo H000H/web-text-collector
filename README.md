@@ -1,4 +1,4 @@
-# WhiteCat · 网页文本采集器（Firefox 扩展）
+# WhiteCat · 网页文本采集器（Firefox 扩展）火狐浏览器
 
 按 **HTML 标签 + Class 关键词** 筛选当前网页中的文本，完整展示在弹窗文本框中，支持一键复制和导出为 `.txt` 文件。弹窗最下方内置一条 **100px 高的 WeiXinsAd 图片轮播图** 和 **作者 GitHub 链接**。
 
