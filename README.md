@@ -4,7 +4,7 @@
 
 所有采集、复制和导出都在本机完成，不上传任何网页内容；轮播图动态拉取。
 
-![界面预览](docs/preview.png)
+<img src="docs/preview.png" alt="界面预览" width="400">
 
 ## 功能特性
 
